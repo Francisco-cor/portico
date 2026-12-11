@@ -6,7 +6,7 @@
 #   docker buildx imagetools inspect golang:1.26-alpine
 # Never edit only one half: a stale digest silently keeps the old image.
 
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS builder
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
 WORKDIR /src
 ENV CGO_ENABLED=0
 
@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -ldflags="-s -w -buildid= -X github.com/Francisco-cor/portico/internal/version.Version=${VERSION} -X github.com/Francisco-cor/portico/internal/version.Commit=${COMMIT}" \
       -o /out/portico ./cmd/portico
 
-FROM alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 ARG VERSION=dev
 ARG COMMIT=unknown
 LABEL org.opencontainers.image.title="portico" \
