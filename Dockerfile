@@ -6,7 +6,7 @@
 #   docker buildx imagetools inspect golang:1.26-alpine
 # Never edit only one half: a stale digest silently keeps the old image.
 
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder
 WORKDIR /src
 ENV CGO_ENABLED=0
 
