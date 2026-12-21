@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -ldflags="-s -w -buildid= -X github.com/Francisco-cor/portico/internal/version.Version=${VERSION} -X github.com/Francisco-cor/portico/internal/version.Commit=${COMMIT}" \
       -o /out/portico ./cmd/portico
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG VERSION=dev
 ARG COMMIT=unknown
 LABEL org.opencontainers.image.title="portico" \
